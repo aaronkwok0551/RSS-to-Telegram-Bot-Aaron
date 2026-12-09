@@ -1810,7 +1810,7 @@ def fetch_feed_entries(source_label: str, rss_url: str) -> list[tuple[str, str, 
                     verify=False,
                 )
                 feed = feedparser.parse(response.content)
-                for entry in feed.entries[:15]:
+                for entry in feed.entries[:25]:
                     title = clean_title_simple(getattr(entry, "title", ""))
                     link = (
                         getattr(entry, "link", "")
